@@ -10,6 +10,7 @@ public class Game {
 //		1. 게임 시작 메시지 출력
 		System.out.println("=== RPG Game Start ===");
 		System.out.println("용사 " + hero.name + " 이여, 모험을 시작하라!");
+
 //		2. 몬스터 랜덤 조우
 		monsters = new Monster[3];
 		monsters[0] = new Monster("슬라임", 30, 5, new Item("힐링 포션", 20));
@@ -21,10 +22,15 @@ public class Game {
 
 		Monster currentMonster = monsters[index];
 
-//		3. 전투 시작
+//		3. 전투 시작 4. 몬스터 죽으면 아이템 드롭
 		battle(currentMonster);
-//		4. 몬스터 죽으면 아이템 드롭
+
 //		5. 다음 스테이지 또는 게임 클리어
+		if(currentMonster.isDead()) {
+			System.out.println("몬스터를 처치했습니다!");
+		} else {
+			System.out.println("GAME OVER!");
+		}
 	}
 
 	void battle(Monster m) {
