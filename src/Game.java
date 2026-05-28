@@ -30,22 +30,32 @@ public class Game {
 	void battle(Monster m) {
 		System.out.println(m.name + " 몬스터를 만났습니다!");
 		Scanner scanner = new Scanner(System.in);
-		System.out.println("1: 공격 /2 : 도망");
-		int action = scanner.nextInt();
 
-		if(action == 1) {
-			hero.attackMonster(m);
-			System.out.println(m.name + " 에게" + hero.attack + " 데미지를 입혔습니다!");
-		} else if(action == 2) {
-			System.out.println("도망가세요!");
-		} else {
-			System.out.println("잘못된 옵션입니다.");
-			return;
+		while(!m.isDead()) {
+			System.out.println("1: 공격 /2 : 도망");
+			int action = scanner.nextInt();
+
+			if(action == 1) {
+				hero.attackMonster(m);
+				System.out.println(m.name + " 에게 " + hero.attack + " 데미지를 입혔습니다!");
+				if(m.isDead()) {
+					dropItem(m);
+				}
+			} else if(action == 2) {
+				System.out.println("도망가세요!");
+				return;
+			} else {
+				System.out.println("잘못된 옵션입니다.");
+				return;
+			}
 		}
+
 	}
 
 	void dropItem(Monster m) {
-
+		System.out.println(m.dropItem.name + " 아이템을 얻었습니다!");
+		hero.heal(m.dropItem);
+		System.out.println("회복 완료! 현재 hp: " + hero.hp );
 	}
 
 	void showStatus() {
