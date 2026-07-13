@@ -39,23 +39,18 @@ Hero
 ├── attackMonster(Monster m)
 ├── heal(Item item)
 └── isDead(): boolean
-- 필드 : name, hp, maxHp, attack
-- 메서드 : attackMonster, heal, isDead
 
 Monster
 ├── name: String         // 몬스터 이름
 ├── hp: int              // 체력
 ├── attack: int          // 공격력
 ├── dropItem: Item       // 드롭 아이템
-├── attackHero(Hero hero)
+├── takeDamage(int damage) // 데미지만큼 HP 감소
 └── isDead(): boolean
-- 필드 : name, hp, attack, dropItem
-- 메서드 : attackMonster,isDead
 
 Item
 ├── name: String         // 아이템 이름
 └── healAmount: int      // 회복량
-- 필드 : name, healAmount
 
 Game
 ├── hero: Hero
@@ -65,8 +60,6 @@ Game
 ├── battle(Monster m)
 ├── dropItem(Monster m)
 └── showStatus()
-- 필드 : hero, monsters, stage
-- 메서드 : start, battle, dropItem, showStatus
 ```
 
 ---
@@ -87,11 +80,12 @@ java-text-rpg/
 
 ## 📝 버전 기록
 
-| 버전 | 내용 |
-|------|------|
-| v1.0 | 클래스/생성자 기반으로 기본 구조 구현 |
-| v1.1 | (예정) 상속 구조로 리팩토링 |
-| v1.2 | (예정) 컬렉션 적용, 아이템 다양화 |
+| 버전     | 내용                                  |
+|--------|-------------------------------------|
+| v1.0   | 클래스/생성자 기반으로 기본 구조 구현               |
+| v1.0.1 | private/final 캡슐화, static final 상수화 |
+| v1.1   | (예정) 상속 구조로 리팩토링                    |
+| v1.2   | (예정) 컬렉션 적용, 아이템 다양화                |
 
 > Java 강의를 들으면서 배운 개념을 바로 적용하고,  
 > 새로운 개념을 배울 때마다 코드를 개선해나가는 방식으로 진행
