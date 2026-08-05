@@ -30,4 +30,8 @@ public class Monster {
 	public void takeDamage(int damage) {
 		hp -= damage;
 	}
+
+	public void printIntro() {
+		System.out.println(name + " 몬스터를 만났습니다!");
+	}
 }
