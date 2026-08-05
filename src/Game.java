@@ -28,9 +28,9 @@ public class Game {
 
 //		2. 몬스터 랜덤 조우
 		monsters = new Monster[3];
-		monsters[0] = new Monster("슬라임", SLIME_HP, SLIME_ATTACK, new Item("힐링 포션", SLIME_HEAL_AMOUNT));
-		monsters[1] = new Monster("고블린", GOBLIN_HP, GOBLIN_ATTACK, new Item("힐링 포션", GOBLIN_HEAL_AMOUNT));
-		monsters[2] = new Monster("드래곤", DRAGON_HP, DRAGON_ATTACK, new Item("힐링 포션", DRAGON_HEAL_AMOUNT));
+		monsters[0] = new Slime("슬라임", SLIME_HP, SLIME_ATTACK, new Item("힐링 포션", SLIME_HEAL_AMOUNT));
+		monsters[1] = new Goblin("고블린", GOBLIN_HP, GOBLIN_ATTACK, new Item("힐링 포션", GOBLIN_HEAL_AMOUNT));
+		monsters[2] = new Dragon("드래곤", DRAGON_HP, DRAGON_ATTACK, new Item("힐링 포션", DRAGON_HEAL_AMOUNT));
 
 		Random random = new Random();
 		int index = random.nextInt(monsters.length);
@@ -49,7 +49,7 @@ public class Game {
 	}
 
 	void battle(Monster m) {
-		System.out.println(m.getName() + " 몬스터를 만났습니다!");
+		m.printIntro();
 		Scanner scanner = new Scanner(System.in);
 
 		while(!m.isDead()) {
@@ -77,10 +77,6 @@ public class Game {
 		System.out.println(m.getDropItem().getName() + " 아이템을 얻었습니다!");
 		hero.heal(m.getDropItem());
 		System.out.println("회복 완료! 현재 hp: " + hero.getHp() );
-	}
-
-	void showStatus() {
-
 	}
 
 	Game(Hero hero) {
