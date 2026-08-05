@@ -40,13 +40,20 @@ Hero
 ├── heal(Item item)
 └── isDead(): boolean
 
-Monster
+Monster (부모 클래스)
 ├── name: String         // 몬스터 이름
 ├── hp: int              // 체력
 ├── attack: int          // 공격력
 ├── dropItem: Item       // 드롭 아이템
 ├── takeDamage(int damage) // 데미지만큼 HP 감소
+├── printIntro()         // 등장 메시지 출력
 └── isDead(): boolean
+
+Slime extends Monster
+Goblin extends Monster
+Dragon extends Monster
+├── printIntro() 오버라이딩       // 포효 등장 메시지
+└── takeDamage() 오버라이딩       // hp 30 이하 시 분노 메시지 출력
 
 Item
 ├── name: String         // 아이템 이름
@@ -73,6 +80,9 @@ java-text-rpg/
     ├── Game.java
     ├── Hero.java
     ├── Monster.java
+    ├── Slime.java
+    ├── Goblin.java
+    ├── Dragon.java
     └── Item.java
 ```
 
@@ -80,12 +90,12 @@ java-text-rpg/
 
 ## 📝 버전 기록
 
-| 버전     | 내용                                  |
-|--------|-------------------------------------|
-| v1.0   | 클래스/생성자 기반으로 기본 구조 구현               |
-| v1.0.1 | private/final 캡슐화, static final 상수화 |
-| v1.1   | (예정) 상속 구조로 리팩토링                    |
-| v1.2   | (예정) 컬렉션 적용, 아이템 다양화                |
+| 버전     | 내용                                          |
+|--------|---------------------------------------------|
+| v1.0   | 클래스/생성자 기반으로 기본 구조 구현                       |
+| v1.0.1 | private/final 캡슐화, static final 상수화         |
+| v1.1   | 상속 구조로 리팩토링 (Slime/Goblin/Dragon), 다형성 적용   |
+| v1.2   | (예정) 컬렉션 적용, 아이템 다양화                        |
 
 > Java 강의를 들으면서 배운 개념을 바로 적용하고,  
 > 새로운 개념을 배울 때마다 코드를 개선해나가는 방식으로 진행
@@ -95,4 +105,4 @@ java-text-rpg/
 ## 🛠️ 사용 기술
 
 - Java 17
-- OOP (클래스, 객체, 생성자, 메서드)
+- OOP (클래스, 객체, 생성자, 메서드, 상속, 다형성)
